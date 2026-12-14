@@ -258,6 +258,21 @@ test('tajuk Word bernomor mereset urutan sublevel tanpa kehilangan format tajuk'
     '# Persiapan\n\n    4. Cek bahan\n    5. Catat bahan\n\n# Pelaksanaan\n\n    4. Uji bahan\n');
 });
 
+test('hanya daftar Word yang ditandai memulai ulang setelah section break',async()=>{
+  const paragraph=(label,numId,props='')=>`<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="${numId}"/></w:numPr>${props}</w:pPr><w:r><w:t>${label}</w:t></w:r></w:p>`;
+  const numbering=`<w:abstractNum w:abstractNumId="0" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" mc:Ignorable="w15" w15:restartNumberingAfterBreak="1">
+    <w:lvl w:ilvl="0"><w:numFmt w:val="decimal"/></w:lvl></w:abstractNum>
+    <w:abstractNum w:abstractNumId="1"><w:lvl w:ilvl="0"><w:numFmt w:val="decimal"/></w:lvl></w:abstractNum>
+    <w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num>
+    <w:num w:numId="2"><w:abstractNumId w:val="1"/></w:num>`;
+  const document=paragraph('Siapkan',1)+paragraph('Kumpulkan',2)+
+    paragraph('Periksa',1,'<w:sectPr><w:type w:val="nextPage"/></w:sectPr>')+
+    paragraph('Terbitkan',1)+paragraph('Analisis',2)+'<w:sectPr/>';
+  assert.equal(await extractWordLists(document,numbering),
+    '1. Siapkan\n\n1. Kumpulkan\n\n2. Periksa\n\n1. Terbitkan\n\n2. Analisis\n');
+});
+
 test('mengekstrak DOCX, PDF, Markdown dan TXT secara lokal serta mempertahankan tajuk',async()=>{
   const sandbox=new URL('dist/test-'+randomUUID()+'/',root);
   await mkdir(sandbox,{recursive:true});
