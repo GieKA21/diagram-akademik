@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import { strToU8, zipSync } from 'fflate';
 import { families, flowKinds, validate } from '../lib/spec.mjs';
 import { caption, renderHtml, renderSvg } from '../lib/render.mjs';
+import { browserExport } from '../lib/browser.mjs';
 import { extractDocument } from '../lib/extract.mjs';
 import { checkGeometry, midpoint, rectangle } from '../lib/geometry.mjs';
 
@@ -131,6 +132,20 @@ test('Gantt 12 bulan mempertahankan semua nama periode dan ukuran huruf',async()
   const svg=renderSvg({...spec,periods,tasks:[{label:'Penelitian',start:1,end:12}]});
   for (const month of periods) assert.ok(svg.includes('>'+month+'</tspan>'));
   assert.match(svg,/font-size:40.57px/);
+});
+
+test('tajuk Gantt terputar dekat tepi tidak menghalangi ekspor PNG dan PDF',async t=>{
+  const spec={...await sample('gantt'),periods:'Jan Feb Mar Apr Mei Jun Jul Agu Sep Okt Nov Desember'.split(' '),
+    tasks:[{label:'Penelitian',start:1,end:12}]};
+  let png;
+  try { png=await browserExport(spec,'png'); }
+  catch (error) {
+    if (/^(Ekspor PNG\/PDF membutuhkan dependensi opsional|Chromium tidak ditemukan)/.test(error.message))
+      return t.skip(error.message);
+    throw error;
+  }
+  assert.equal(png.toString('ascii',1,4),'PNG');
+  assert.equal((await browserExport(spec,'pdf')).toString('ascii',0,5),'%PDF-');
 });
 
 test('panah LR menyentuh garis simbol extract dan collate',()=>{
