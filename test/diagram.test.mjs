@@ -106,6 +106,17 @@ test('label cabang keputusan tetap pada jalurnya walaupun berbagi segmen awal',a
   assert.ok(x('ya')<decision && x('tidak')>decision);
 });
 
+test('DFD konteks memisahkan tiga aliran berlabel pada kedua arah cetak',async()=>{
+  const spec=await sample('dfd-level-0');
+  spec.edges.push({...spec.edges[0],label:'Berkas'});
+  for (const direction of ['LR','TB']) {
+    const svg=renderSvg({...spec,direction});
+    for (const label of ['Formulir','Status','Berkas']) assert.ok(svg.includes('>'+label+'</tspan>'));
+    const routes=[...svg.matchAll(/data-edge="[^"]+"[^>]* d="([^"]+)"/g)].map(m=>m[1]);
+    assert.equal(new Set(routes).size,3);
+  }
+});
+
 function fixturePdf(content) {
   const body=`BT /F1 16 Tf 40 300 Td (${content}) Tj ET`;
   const objects=[
