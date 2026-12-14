@@ -28,7 +28,6 @@
       "label": "Niat kembali"
     }
   ],
-  "direction": "TB",
   "edges": [
     {
       "from": "s",

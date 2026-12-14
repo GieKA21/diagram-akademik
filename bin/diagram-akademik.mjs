@@ -31,7 +31,7 @@ async function main() {
   const spec=JSON.parse(await readFile(input,'utf8'));
   if (command==='check') {
     renderSvg(spec);
-    return console.log('OK: skema, relasi, ukuran cetak, dan ruang simpul.');
+    return console.log('OK: skema, relasi, ukuran cetak, dan benturan simpul/jalur/label.');
   }
   if (command==='caption') {
     const format=parsed.values.format||'text';

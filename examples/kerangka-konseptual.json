@@ -27,7 +27,6 @@
       "label": "Z: Literasi"
     }
   ],
-  "direction": "TB",
   "edges": [
     {
       "from": "x",
