@@ -1,0 +1,94 @@
+{
+  "type": "borg-gall",
+  "title": "Tahap pengembangan Borg & Gall",
+  "nodes": [
+    {
+      "id": "n0",
+      "kind": "tahap",
+      "label": "1. Penelitian dan pengumpulan informasi"
+    },
+    {
+      "id": "n1",
+      "kind": "tahap",
+      "label": "2. Perencanaan"
+    },
+    {
+      "id": "n2",
+      "kind": "tahap",
+      "label": "3. Pengembangan produk awal"
+    },
+    {
+      "id": "n3",
+      "kind": "tahap",
+      "label": "4. Uji lapangan awal"
+    },
+    {
+      "id": "n4",
+      "kind": "tahap",
+      "label": "5. Revisi produk utama"
+    },
+    {
+      "id": "n5",
+      "kind": "tahap",
+      "label": "6. Uji lapangan utama"
+    },
+    {
+      "id": "n6",
+      "kind": "tahap",
+      "label": "7. Revisi produk operasional"
+    },
+    {
+      "id": "n7",
+      "kind": "tahap",
+      "label": "8. Uji lapangan operasional"
+    },
+    {
+      "id": "n8",
+      "kind": "tahap",
+      "label": "9. Revisi produk akhir"
+    },
+    {
+      "id": "n9",
+      "kind": "tahap",
+      "label": "10. Diseminasi dan implementasi"
+    }
+  ],
+  "edges": [
+    {
+      "from": "n0",
+      "to": "n1"
+    },
+    {
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "from": "n3",
+      "to": "n4"
+    },
+    {
+      "from": "n4",
+      "to": "n5"
+    },
+    {
+      "from": "n5",
+      "to": "n6"
+    },
+    {
+      "from": "n6",
+      "to": "n7"
+    },
+    {
+      "from": "n7",
+      "to": "n8"
+    },
+    {
+      "from": "n8",
+      "to": "n9"
+    }
+  ]
+}

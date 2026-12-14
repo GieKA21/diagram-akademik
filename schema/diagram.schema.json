@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/GieKA21/diagram-akademik/blob/main/schema/diagram.schema.json",
+  "title": "Spesifikasi Diagram Akademik",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["type", "title"],
+  "properties": {
+    "type": {"enum": ["flowchart","alur-penelitian","kerangka-pikir","kerangka-konseptual","fishbone","dfd","uml-use-case","uml-activity","uml-sequence","uml-class","erd","hierarki","gantt","sem","waterfall","sdlc","prototyping","addie","4d","borg-gall","eksperimen","ptk"]},
+    "title": {"$ref": "#/definitions/label"},
+    "description": {"type":"string","maxLength":1000},
+    "preset": {"enum":["mono","warna"]},
+    "direction": {"enum":["TB","LR"]},
+    "notation": {"enum":["yourdon","gane-sarson","chen","crow-foot"]},
+    "level": {"enum":[0,1]},
+    "caption": {
+      "type":"object","additionalProperties":false,"required":["number"],
+      "properties":{"number":{"type":"string","pattern":"^([1-9][0-9]*|[IVXLCDM]+)\\.[1-9][0-9]*$"},"source":{"$ref":"#/definitions/label"}}
+    },
+    "lanes": {
+      "type":"array","minItems":2,"maxItems":5,
+      "items":{"type":"object","additionalProperties":false,"required":["id","label"],"properties":{"id":{"$ref":"#/definitions/id"},"label":{"$ref":"#/definitions/label"}}}
+    },
+    "nodes": {
+      "type":"array","minItems":1,"maxItems":60,
+      "items": {
+        "type":"object","additionalProperties":false,"required":["id","kind","label"],
+        "properties":{
+          "id":{"$ref":"#/definitions/id"},"kind":{"$ref":"#/definitions/id"},"label":{"$ref":"#/definitions/label"},
+          "lane":{"$ref":"#/definitions/id"},"evidence":{"$ref":"#/definitions/label"},
+          "attributes":{"$ref":"#/definitions/lines"},"operations":{"$ref":"#/definitions/lines"}
+        }
+      }
+    },
+    "edges":{
+      "type":"array","maxItems":120,
+      "items":{
+        "type":"object","additionalProperties":false,"required":["from","to"],
+        "properties":{
+          "from":{"$ref":"#/definitions/id"},"to":{"$ref":"#/definitions/id"},"label":{"$ref":"#/definitions/label"},"evidence":{"$ref":"#/definitions/label"},"pathFrom":{"$ref":"#/definitions/id"},
+          "kind":{"enum":["flow","association","include","extend","generalization","realization","aggregation","composition","dependency","return","async","moderation","correlation","annotation"]},
+          "fromCardinality":{"enum":["0..1","1","0..*","1..*","N","M","*"]},
+          "toCardinality":{"enum":["0..1","1","0..*","1..*","N","M","*"]}
+        }
+      }
+    },
+    "periods":{"$ref":"#/definitions/lines"},
+    "tasks":{
+      "type":"array","minItems":1,"maxItems":20,
+      "items":{"type":"object","additionalProperties":false,"required":["label","start","end"],"properties":{"label":{"$ref":"#/definitions/label"},"start":{"type":"integer","minimum":1},"end":{"type":"integer","minimum":1},"evidence":{"$ref":"#/definitions/label"}}}
+    }
+  },
+  "allOf":[
+    {"if":{"properties":{"type":{"const":"gantt"}}},"then":{"required":["periods","tasks"],"not":{"anyOf":[{"required":["nodes"]},{"required":["edges"]}]}},"else":{"required":["nodes","edges"],"not":{"anyOf":[{"required":["periods"]},{"required":["tasks"]}]}}}
+  ],
+  "definitions":{
+    "id":{"type":"string","pattern":"^[A-Za-z][A-Za-z0-9_-]{0,63}$"},
+    "label":{"type":"string","pattern":"\\S","maxLength":220},
+    "lines":{"type":"array","minItems":1,"maxItems":12,"items":{"$ref":"#/definitions/label"}}
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "type": "4d",
+  "title": "Model pengembangan 4-D",
+  "nodes": [
+    {
+      "id": "n0",
+      "kind": "tahap",
+      "label": "Define: kebutuhan"
+    },
+    {
+      "id": "n1",
+      "kind": "tahap",
+      "label": "Design: rancangan"
+    },
+    {
+      "id": "n2",
+      "kind": "tahap",
+      "label": "Develop: uji produk"
+    },
+    {
+      "id": "n3",
+      "kind": "tahap",
+      "label": "Disseminate: penyebaran"
+    }
+  ],
+  "edges": [
+    {
+      "from": "n0",
+      "to": "n1"
+    },
+    {
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "from": "n2",
+      "to": "n3"
+    }
+  ]
+}

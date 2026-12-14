@@ -1,0 +1,45 @@
+{
+  "type": "uml-sequence",
+  "title": "Urutan pengajuan",
+  "nodes": [
+    {
+      "id": "a",
+      "kind": "aktor",
+      "label": "Mahasiswa"
+    },
+    {
+      "id": "p",
+      "kind": "participant",
+      "label": "Portal"
+    },
+    {
+      "id": "s",
+      "kind": "participant",
+      "label": "Layanan"
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "p",
+      "label": "Kirim formulir"
+    },
+    {
+      "from": "p",
+      "to": "s",
+      "label": "Simpan berkas",
+      "kind": "async"
+    },
+    {
+      "from": "s",
+      "to": "p",
+      "label": "Nomor berkas",
+      "kind": "return"
+    },
+    {
+      "from": "p",
+      "to": "a",
+      "label": "Tampilkan status"
+    }
+  ]
+}

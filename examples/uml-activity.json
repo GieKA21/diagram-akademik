@@ -1,0 +1,73 @@
+{
+  "type": "uml-activity",
+  "title": "Aktivitas persetujuan",
+  "nodes": [
+    {
+      "id": "s",
+      "kind": "initial",
+      "label": "Mulai"
+    },
+    {
+      "id": "c",
+      "kind": "action",
+      "label": "Tinjau berkas"
+    },
+    {
+      "id": "d",
+      "kind": "decision",
+      "label": "Sah?"
+    },
+    {
+      "id": "a",
+      "kind": "action",
+      "label": "Setujui"
+    },
+    {
+      "id": "b",
+      "kind": "action",
+      "label": "Tolak"
+    },
+    {
+      "id": "j",
+      "kind": "merge-node",
+      "label": "Gabung"
+    },
+    {
+      "id": "e",
+      "kind": "final",
+      "label": "Selesai"
+    }
+  ],
+  "edges": [
+    {
+      "from": "s",
+      "to": "c"
+    },
+    {
+      "from": "c",
+      "to": "d"
+    },
+    {
+      "from": "d",
+      "to": "a",
+      "label": "[ya]"
+    },
+    {
+      "from": "d",
+      "to": "b",
+      "label": "[tidak]"
+    },
+    {
+      "from": "a",
+      "to": "j"
+    },
+    {
+      "from": "b",
+      "to": "j"
+    },
+    {
+      "from": "j",
+      "to": "e"
+    }
+  ]
+}

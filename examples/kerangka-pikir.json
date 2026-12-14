@@ -1,0 +1,42 @@
+{
+  "type": "kerangka-pikir",
+  "title": "Kerangka pikir layanan perpustakaan",
+  "preset": "warna",
+  "nodes": [
+    {
+      "id": "p",
+      "kind": "masalah",
+      "label": "Waktu tunggu"
+    },
+    {
+      "id": "t",
+      "kind": "teori",
+      "label": "Teori antrean"
+    },
+    {
+      "id": "k",
+      "kind": "konsep",
+      "label": "Evaluasi alur"
+    },
+    {
+      "id": "r",
+      "kind": "hasil",
+      "label": "Usulan perbaikan"
+    }
+  ],
+  "direction": "TB",
+  "edges": [
+    {
+      "from": "p",
+      "to": "k"
+    },
+    {
+      "from": "t",
+      "to": "k"
+    },
+    {
+      "from": "k",
+      "to": "r"
+    }
+  ]
+}

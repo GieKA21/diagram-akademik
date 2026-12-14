@@ -1,0 +1,64 @@
+{
+  "type": "ptk",
+  "title": "Siklus penelitian tindakan kelas",
+  "nodes": [
+    {
+      "id": "a",
+      "kind": "tahap",
+      "label": "Rencanakan"
+    },
+    {
+      "id": "b",
+      "kind": "tahap",
+      "label": "Laksanakan"
+    },
+    {
+      "id": "c",
+      "kind": "tahap",
+      "label": "Amati"
+    },
+    {
+      "id": "d",
+      "kind": "tahap",
+      "label": "Refleksikan"
+    },
+    {
+      "id": "e",
+      "kind": "decision",
+      "label": "Target tercapai?"
+    },
+    {
+      "id": "s",
+      "kind": "siklus",
+      "label": "Siklus selesai"
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "b"
+    },
+    {
+      "from": "b",
+      "to": "c"
+    },
+    {
+      "from": "c",
+      "to": "d"
+    },
+    {
+      "from": "d",
+      "to": "e"
+    },
+    {
+      "from": "e",
+      "to": "a",
+      "label": "Belum"
+    },
+    {
+      "from": "e",
+      "to": "s",
+      "label": "Ya"
+    }
+  ]
+}

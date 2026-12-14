@@ -1,0 +1,49 @@
+{
+  "type": "kerangka-konseptual",
+  "title": "Kerangka konsep adopsi layanan",
+  "caption": {
+    "number": "2.1",
+    "source": "Diolah peneliti (contoh fiktif)"
+  },
+  "nodes": [
+    {
+      "id": "x",
+      "kind": "variabel",
+      "label": "X: Kemudahan"
+    },
+    {
+      "id": "m",
+      "kind": "mediator",
+      "label": "M: Kepuasan"
+    },
+    {
+      "id": "y",
+      "kind": "variabel",
+      "label": "Y: Penggunaan"
+    },
+    {
+      "id": "z",
+      "kind": "moderator",
+      "label": "Z: Literasi"
+    }
+  ],
+  "edges": [
+    {
+      "from": "x",
+      "to": "m",
+      "label": "H1"
+    },
+    {
+      "from": "m",
+      "to": "y",
+      "label": "H2"
+    },
+    {
+      "from": "z",
+      "to": "y",
+      "label": "H3",
+      "kind": "moderation",
+      "pathFrom": "m"
+    }
+  ]
+}

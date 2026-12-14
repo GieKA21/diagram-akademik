@@ -1,0 +1,33 @@
+{
+  "type": "erd",
+  "title": "Model data pengajuan",
+  "notation": "crow-foot",
+  "nodes": [
+    {
+      "id": "a",
+      "kind": "entitas",
+      "label": "Mahasiswa",
+      "attributes": [
+        "PK id_mahasiswa"
+      ]
+    },
+    {
+      "id": "b",
+      "kind": "entitas",
+      "label": "Pengajuan",
+      "attributes": [
+        "PK id_pengajuan",
+        "FK id_mahasiswa"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "b",
+      "label": "mengajukan",
+      "fromCardinality": "1",
+      "toCardinality": "0..*"
+    }
+  ]
+}

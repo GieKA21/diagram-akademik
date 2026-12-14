@@ -1,0 +1,49 @@
+{
+  "type": "addie",
+  "title": "Model pengembangan ADDIE",
+  "nodes": [
+    {
+      "id": "n0",
+      "kind": "tahap",
+      "label": "Analisis kebutuhan"
+    },
+    {
+      "id": "n1",
+      "kind": "tahap",
+      "label": "Desain bahan ajar"
+    },
+    {
+      "id": "n2",
+      "kind": "tahap",
+      "label": "Pengembangan"
+    },
+    {
+      "id": "n3",
+      "kind": "tahap",
+      "label": "Implementasi"
+    },
+    {
+      "id": "n4",
+      "kind": "tahap",
+      "label": "Evaluasi"
+    }
+  ],
+  "edges": [
+    {
+      "from": "n0",
+      "to": "n1"
+    },
+    {
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "from": "n3",
+      "to": "n4"
+    }
+  ]
+}

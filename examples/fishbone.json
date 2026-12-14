@@ -1,0 +1,85 @@
+{
+  "type": "fishbone",
+  "title": "Penyebab pengembalian berkas",
+  "nodes": [
+    {
+      "id": "f",
+      "kind": "efek",
+      "label": "Berkas kembali"
+    },
+    {
+      "id": "a",
+      "kind": "kategori",
+      "label": "Manusia"
+    },
+    {
+      "id": "b",
+      "kind": "kategori",
+      "label": "Metode"
+    },
+    {
+      "id": "c",
+      "kind": "kategori",
+      "label": "Perangkat"
+    },
+    {
+      "id": "d",
+      "kind": "kategori",
+      "label": "Data"
+    },
+    {
+      "id": "a1",
+      "kind": "penyebab",
+      "label": "Kurang pelatihan"
+    },
+    {
+      "id": "b1",
+      "kind": "penyebab",
+      "label": "Panduan usang"
+    },
+    {
+      "id": "c1",
+      "kind": "penyebab",
+      "label": "Koneksi lambat"
+    },
+    {
+      "id": "d1",
+      "kind": "penyebab",
+      "label": "Kolom kosong"
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "f"
+    },
+    {
+      "from": "b",
+      "to": "f"
+    },
+    {
+      "from": "c",
+      "to": "f"
+    },
+    {
+      "from": "d",
+      "to": "f"
+    },
+    {
+      "from": "a1",
+      "to": "a"
+    },
+    {
+      "from": "b1",
+      "to": "b"
+    },
+    {
+      "from": "c1",
+      "to": "c"
+    },
+    {
+      "from": "d1",
+      "to": "d"
+    }
+  ]
+}

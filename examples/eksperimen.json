@@ -1,0 +1,67 @@
+{
+  "type": "eksperimen",
+  "title": "Eksperimen pretest–posttest",
+  "nodes": [
+    {
+      "id": "a",
+      "kind": "alokasi",
+      "label": "Alokasi peserta"
+    },
+    {
+      "id": "g1",
+      "kind": "kelompok",
+      "label": "Eksperimen: O₁"
+    },
+    {
+      "id": "g2",
+      "kind": "kelompok",
+      "label": "Kontrol: O₃"
+    },
+    {
+      "id": "t1",
+      "kind": "perlakuan",
+      "label": "Intervensi X"
+    },
+    {
+      "id": "t2",
+      "kind": "perlakuan",
+      "label": "Kontrol tanpa X"
+    },
+    {
+      "id": "m1",
+      "kind": "pengukuran",
+      "label": "Posttest O₂"
+    },
+    {
+      "id": "m2",
+      "kind": "pengukuran",
+      "label": "Posttest O₄"
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "g1"
+    },
+    {
+      "from": "a",
+      "to": "g2"
+    },
+    {
+      "from": "g1",
+      "to": "t1"
+    },
+    {
+      "from": "g2",
+      "to": "t2"
+    },
+    {
+      "from": "t1",
+      "to": "m1"
+    },
+    {
+      "from": "t2",
+      "to": "m2"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "type": "uml-class",
+  "title": "Kelas pengajuan berkas",
+  "nodes": [
+    {
+      "id": "a",
+      "kind": "class",
+      "label": "Mahasiswa",
+      "attributes": [
+        "- id: String"
+      ]
+    },
+    {
+      "id": "b",
+      "kind": "class",
+      "label": "Pengajuan",
+      "attributes": [
+        "- status: String"
+      ],
+      "operations": [
+        "+ kirim(): void"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "b",
+      "label": "mengajukan",
+      "fromCardinality": "1",
+      "toCardinality": "0..*"
+    }
+  ]
+}

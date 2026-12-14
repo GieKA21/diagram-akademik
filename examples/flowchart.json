@@ -1,0 +1,68 @@
+{
+  "type": "flowchart",
+  "title": "Alur skrining kuesioner",
+  "caption": {
+    "number": "3.2",
+    "source": "Diolah peneliti (contoh fiktif)"
+  },
+  "nodes": [
+    {
+      "id": "s",
+      "kind": "terminator",
+      "label": "Mulai"
+    },
+    {
+      "id": "m",
+      "kind": "manual-input",
+      "label": "Ketik skor"
+    },
+    {
+      "id": "d",
+      "kind": "decision",
+      "label": "Lengkap?"
+    },
+    {
+      "id": "t",
+      "kind": "document",
+      "label": "Catatan koreksi"
+    },
+    {
+      "id": "db",
+      "kind": "database",
+      "label": "Simpan hasil"
+    },
+    {
+      "id": "end",
+      "kind": "terminator",
+      "label": "Selesai"
+    }
+  ],
+  "edges": [
+    {
+      "from": "s",
+      "to": "m"
+    },
+    {
+      "from": "m",
+      "to": "d"
+    },
+    {
+      "from": "d",
+      "to": "t",
+      "label": "Tidak"
+    },
+    {
+      "from": "t",
+      "to": "m"
+    },
+    {
+      "from": "d",
+      "to": "db",
+      "label": "Ya"
+    },
+    {
+      "from": "db",
+      "to": "end"
+    }
+  ]
+}

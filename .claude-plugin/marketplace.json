@@ -1,0 +1,7 @@
+{
+  "name": "diagram-akademik",
+  "owner": { "name": "GieKA21" },
+  "plugins": [
+    { "name": "diagram-akademik", "source": "./" }
+  ]
+}

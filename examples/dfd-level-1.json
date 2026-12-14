@@ -1,0 +1,51 @@
+{
+  "type": "dfd",
+  "title": "DFD pengajuan dan pemeriksaan",
+  "notation": "gane-sarson",
+  "level": 1,
+  "direction": "TB",
+  "nodes": [
+    {
+      "id": "a",
+      "kind": "entitas-eksternal",
+      "label": "Pemohon"
+    },
+    {
+      "id": "p",
+      "kind": "proses",
+      "label": "1.1 Terima"
+    },
+    {
+      "id": "q",
+      "kind": "proses",
+      "label": "1.2 Periksa"
+    },
+    {
+      "id": "d",
+      "kind": "penyimpanan",
+      "label": "D1 Berkas"
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "p",
+      "label": "Formulir"
+    },
+    {
+      "from": "p",
+      "to": "q",
+      "label": "Berkas"
+    },
+    {
+      "from": "q",
+      "to": "a",
+      "label": "Status"
+    },
+    {
+      "from": "q",
+      "to": "d",
+      "label": "Data sah"
+    }
+  ]
+}
