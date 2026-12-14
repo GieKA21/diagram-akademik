@@ -245,6 +245,19 @@ test('gaya paragraf memakai numId miliknya saat beberapa daftar berbagi definisi
     '7. Persiapan\n8. Pelaksanaan\n');
 });
 
+test('tajuk Word bernomor mereset urutan sublevel tanpa kehilangan format tajuk',async()=>{
+  const paragraph=(label,level,style='')=>`<w:p><w:pPr>${style}<w:numPr><w:ilvl w:val="${level}"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>${label}</w:t></w:r></w:p>`;
+  const heading=label=>paragraph(label,0,'<w:pStyle w:val="Heading1"/>');
+  const numbering=`<w:abstractNum w:abstractNumId="0"><w:lvl w:ilvl="0"><w:numFmt w:val="decimal"/></w:lvl>
+    <w:lvl w:ilvl="1"><w:numFmt w:val="decimal"/><w:start w:val="4"/></w:lvl></w:abstractNum>
+    <w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num>`;
+  const styles='<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="Heading 1"/></w:style>';
+  const document=heading('Persiapan')+paragraph('Cek bahan',1)+paragraph('Catat bahan',1)+
+    heading('Pelaksanaan')+paragraph('Uji bahan',1);
+  assert.equal(await extractWordLists(document,numbering,styles),
+    '# Persiapan\n\n    4. Cek bahan\n    5. Catat bahan\n\n# Pelaksanaan\n\n    4. Uji bahan\n');
+});
+
 test('mengekstrak DOCX, PDF, Markdown dan TXT secara lokal serta mempertahankan tajuk',async()=>{
   const sandbox=new URL('dist/test-'+randomUUID()+'/',root);
   await mkdir(sandbox,{recursive:true});
