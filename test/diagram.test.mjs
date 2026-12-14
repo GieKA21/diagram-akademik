@@ -133,6 +133,19 @@ test('Gantt 12 bulan mempertahankan semua nama periode dan ukuran huruf',async()
   assert.match(svg,/font-size:40.57px/);
 });
 
+test('panah LR menyentuh garis simbol extract dan collate',()=>{
+  const kinds=['process','extract','collate','process'];
+  const spec={type:'flowchart',direction:'LR',title:'Outline simbol',
+    nodes:kinds.map((kind,i)=>({id:'n'+i,kind,label:'A'})),
+    edges:kinds.slice(1).map((_,i)=>({from:'n'+i,to:'n'+(i+1)}))};
+  const svg=renderSvg(spec);
+  const extract=Number(/translate\(([^ ]+) [^)]+\)"><g class="node" data-kind="extract"/.exec(svg)[1]);
+  const collate=Number(/translate\(([^ ]+) [^)]+\)"><g class="node" data-kind="collate"/.exec(svg)[1]);
+  const route=/data-edge="n1:n2"[^>]* d="M([^ ]+) [^"]*L([^ ]+) [^"]+"/.exec(svg);
+  assert.equal(Number(route[1]),extract+32.5);
+  assert.equal(Number(route[2]),collate);
+});
+
 function fixturePdf(content) {
   const body=`BT /F1 16 Tf 40 300 Td (${content}) Tj ET`;
   const objects=[
