@@ -9,6 +9,7 @@ import { strToU8, zipSync } from 'fflate';
 import { families, flowKinds, validate } from '../lib/spec.mjs';
 import { caption, renderHtml, renderSvg } from '../lib/render.mjs';
 import { extractDocument } from '../lib/extract.mjs';
+import { checkGeometry, midpoint, rectangle } from '../lib/geometry.mjs';
 
 const root=new URL('../',import.meta.url);
 const dir=new URL('examples/',root);
@@ -74,6 +75,35 @@ test('swimlane tetap menjadi kolom berbeda ketika langkah kedua peran tidak seja
   assert.match(svg,/data-lane="petugas" x="42"[^>]*[\s\S]*data-lane="validator" x="700"/);
   assert.match(svg,/translate\(371 [^)]+\)"><g class="node" data-kind="manual-input"/);
   assert.match(svg,/translate\(1029 [^)]+\)"><g class="node" data-kind="manual-operation"/);
+});
+
+test('pemeriksaan menolak panah melintasi simpul dan benturan label',()=>{
+  const nodes=[rectangle(30,30,24,24,'simpul')];
+  assert.throws(()=>checkGeometry(nodes,[{from:'A',to:'B',points:[{x:0,y:30},{x:60,y:30}]}],[]),/melintasi simpul/);
+  assert.throws(()=>checkGeometry(nodes,[{from:'simpul',to:'B',points:[{x:18,y:30},{x:60,y:30}]}],[]),/melintasi simpul/);
+  assert.throws(()=>checkGeometry(nodes,[],[rectangle(44,30,24,24,'H2')]),/bertumpuk dengan simpul/);
+  assert.throws(()=>checkGeometry([],[],[rectangle(44,30,24,24,'H2'),rectangle(44,45,24,24,'H3')]),/bertumpuk dengan label H2/);
+  assert.doesNotThrow(()=>checkGeometry(nodes,[{from:'A',to:'simpul',points:[{x:0,y:30},{x:18,y:30}]}],[]));
+});
+
+test('kerangka konseptual default LR, dengan moderator di atas dan tepat pada tengah jalur',async()=>{
+  const svg=renderSvg(await sample('kerangka-konseptual'));
+  const route=(from,to)=>new RegExp(`data-edge="${from}:${to}"[^>]* d="M([^"]+)"`).exec(svg)[1]
+    .split(' L').map(point=>{const [x,y]=point.split(' ').map(Number);return {x,y};});
+  const xm=route('x','m'), my=route('m','y'), zy=route('z','y');
+  assert.ok(xm[0].x<xm.at(-1).x && xm.at(-1).x<my[0].x && my[0].x<my.at(-1).x);
+  assert.ok(xm.every(p=>p.y===my[0].y) && my.every(p=>p.y===my[0].y));
+  const {x,y}=midpoint(my);
+  assert.ok(zy[0].y<y);
+  assert.ok(Math.abs(zy.at(-1).x-x)<.011 && Math.abs(zy.at(-1).y-y)<.011);
+  assert.match(svg,/>Y: Penggunaan<\/tspan>/);
+});
+
+test('label cabang keputusan tetap pada jalurnya walaupun berbagi segmen awal',async()=>{
+  const svg=renderSvg(await sample('uml-activity'));
+  const x=label=>Number(new RegExp('<tspan x="([^"]+)"[^>]*>\\['+label+'\\]').exec(svg)[1]);
+  const decision=Number(/translate\(([^ ]+) [^)]+\)"><g class="node" data-kind="decision"/.exec(svg)[1]);
+  assert.ok(x('ya')<decision && x('tidak')>decision);
 });
 
 function fixturePdf(content) {

@@ -32,7 +32,7 @@ SVG/HTML tidak memerlukan browser. Untuk PNG/PDF, pasang Chrome/Chromium dan gun
 
 3. Tempel SVG/PNG ke Word pada lebar 14 cm. Tempel keterangan terpisah (contoh: **Gambar 3.1** Alur penelitian …). HTML/PDF memasukkan keterangan jika ada; gunakan `--tanpa-keterangan` untuk menghilangkannya. Untuk detail, lihat [format PKTI UIN Alauddin Makassar 2023](references/cetak-pkti.md).
 
-Ekstraksi menerima DOCX, PDF berteks, Markdown dan TXT. PDF hasil pemindaian perlu OCR terlebih dahulu; urutan baca kandidat bisa keliru pada PDF multikolom. Pemeriksaan lokal menolak spesifikasi tak valid, label yang tidak dapat dipenggal, simpul tumpang tindih, dan ukuran di luar batas. PNG/PDF juga memeriksa apakah batas teks aktual keluar kanvas. Tetap cek persilangan panah dan pemaknaan diagram secara visual.
+Ekstraksi menerima DOCX, PDF berteks, Markdown dan TXT. PDF hasil pemindaian perlu OCR terlebih dahulu; urutan baca kandidat bisa keliru pada PDF multikolom. Pemeriksaan lokal menolak spesifikasi tak valid, label yang tidak dapat dipenggal, dan ukuran di luar batas. Untuk diagram bersimpul, pemeriksaan juga menolak jalur yang melintasi simpul dan tumpang tindih label relasi dengan simpul atau label lain. PNG/PDF memeriksa pula batas teks aktual. Tetap cek persilangan antarpanah dan pemaknaan diagram secara visual.
 
 ## Diagram yang tersedia
 
