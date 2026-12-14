@@ -125,6 +125,14 @@ test('ID simpul yang juga merupakan properti Object dapat dirender',()=>{
   assert.match(renderSvg(spec),/data-edge="constructor:toString"/);
 });
 
+test('Gantt 12 bulan mempertahankan semua nama periode dan ukuran huruf',async()=>{
+  const spec=await sample('gantt');
+  const periods='Jan Feb Mar Apr Mei Jun Jul Agu Sep Okt Nov Des'.split(' ');
+  const svg=renderSvg({...spec,periods,tasks:[{label:'Penelitian',start:1,end:12}]});
+  for (const month of periods) assert.ok(svg.includes('>'+month+'</tspan>'));
+  assert.match(svg,/font-size:40.57px/);
+});
+
 function fixturePdf(content) {
   const body=`BT /F1 16 Tf 40 300 Td (${content}) Tj ET`;
   const objects=[
