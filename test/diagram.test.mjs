@@ -146,6 +146,13 @@ test('panah LR menyentuh garis simbol extract dan collate',()=>{
   assert.equal(Number(route[2]),collate);
 });
 
+test('asosiasi use case dapat ditulis dari kedua ujung tanpa mengubah tata letak',async()=>{
+  const spec=await sample('uml-use-case');
+  spec.nodes.push({id:'b',kind:'aktor',label:'Petugas penelitian'});
+  const render=(from,to)=>renderSvg({...spec,edges:[...spec.edges,{from,to}]});
+  assert.equal(render('v','b'),render('b','v'));
+});
+
 function fixturePdf(content) {
   const body=`BT /F1 16 Tf 40 300 Td (${content}) Tj ET`;
   const objects=[
