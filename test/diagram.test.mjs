@@ -245,6 +245,15 @@ test('gaya paragraf memakai numId miliknya saat beberapa daftar berbagi definisi
     '7. Persiapan\n8. Pelaksanaan\n');
 });
 
+test('numId nol tanpa ilvl meniadakan penomoran dari gaya paragraf',async()=>{
+  const paragraph=(label,numbering='')=>`<w:p><w:pPr><w:pStyle w:val="Prosedur"/>${numbering}</w:pPr><w:r><w:t>${label}</w:t></w:r></w:p>`;
+  const numbering=`<w:abstractNum w:abstractNumId="0"><w:lvl w:ilvl="0"><w:numFmt w:val="decimal"/><w:pStyle w:val="Prosedur"/></w:lvl></w:abstractNum>
+    <w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num>`;
+  const styles='<w:style w:type="paragraph" w:styleId="Prosedur"><w:pPr><w:numPr><w:numId w:val="1"/></w:numPr></w:pPr></w:style>';
+  const document=paragraph('Siapkan')+paragraph('Catatan','<w:numPr><w:numId w:val="0"/></w:numPr>')+paragraph('Terbitkan');
+  assert.equal(await extractWordLists(document,numbering,styles),'1. Siapkan\n\nCatatan\n\n2. Terbitkan\n');
+});
+
 test('tajuk Word bernomor mereset urutan sublevel tanpa kehilangan format tajuk',async()=>{
   const paragraph=(label,level,style='')=>`<w:p><w:pPr>${style}<w:numPr><w:ilvl w:val="${level}"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>${label}</w:t></w:r></w:p>`;
   const heading=label=>paragraph(label,0,'<w:pStyle w:val="Heading1"/>');
