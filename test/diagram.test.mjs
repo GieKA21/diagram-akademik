@@ -220,6 +220,31 @@ test('ekstraksi DOCX mempertahankan daftar otomatis bertingkat',async()=>{
   } finally { await rm(sandbox,{recursive:true,force:true}); }
 });
 
+async function extractWordLists(document,numbering,styles='') {
+  const sandbox=new URL('dist/test-'+randomUUID()+'/',root);
+  await mkdir(sandbox,{recursive:true});
+  try {
+    const ns='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+    const path=new URL('daftar.docx',sandbox);
+    await writeFile(path,zipSync({
+      'word/document.xml':strToU8(`<w:document ${ns}><w:body>${document}</w:body></w:document>`),
+      'word/numbering.xml':strToU8(`<w:numbering ${ns}>${numbering}</w:numbering>`),
+      'word/styles.xml':strToU8(`<w:styles ${ns}>${styles}</w:styles>`),
+    }));
+    return await extractDocument(fileURLToPath(path));
+  } finally { await rm(sandbox,{recursive:true,force:true}); }
+}
+
+test('gaya paragraf memakai numId miliknya saat beberapa daftar berbagi definisi',async()=>{
+  const paragraph=label=>`<w:p><w:pPr><w:pStyle w:val="Prosedur"/></w:pPr><w:r><w:t>${label}</w:t></w:r></w:p>`;
+  const numbering=`<w:abstractNum w:abstractNumId="0"><w:lvl w:ilvl="0"><w:start w:val="3"/><w:numFmt w:val="decimal"/><w:pStyle w:val="Prosedur"/></w:lvl></w:abstractNum>
+    <w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num>
+    <w:num w:numId="2"><w:abstractNumId w:val="0"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="7"/></w:lvlOverride></w:num>`;
+  const styles='<w:style w:type="paragraph" w:styleId="Prosedur"><w:pPr><w:numPr><w:numId w:val="2"/></w:numPr></w:pPr></w:style>';
+  assert.equal(await extractWordLists(paragraph('Persiapan')+paragraph('Pelaksanaan'),numbering,styles),
+    '7. Persiapan\n8. Pelaksanaan\n');
+});
+
 test('mengekstrak DOCX, PDF, Markdown dan TXT secara lokal serta mempertahankan tajuk',async()=>{
   const sandbox=new URL('dist/test-'+randomUUID()+'/',root);
   await mkdir(sandbox,{recursive:true});
