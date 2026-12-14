@@ -1,0 +1,10 @@
+Diagram Akademik — MIT
+
+Inspirasi desain (implementasi ditulis ulang; tidak menyertakan sumber kedua proyek):
+- diagram-design oleh Cathryn Lavery (MIT): SVG dalam HTML mandiri, aturan cetak, dan pengecekan keluaran.
+  https://github.com/cathrynlavery/diagram-design
+- Archify oleh tt-a1i (Apache-2.0 untuk versi sumber saat ini): JSON bertipe, validasi sebelum render, dan contoh berbasis skema.
+  https://github.com/tt-a1i/archify
+
+Ringkasan konvensi PKTI UIN Alauddin Makassar 2023 didasarkan pada kit penulisan pemilik proyek; paket ini tidak memuat teks lengkap kit atau naskah pribadi.
+Sumber standar, notasi, dan metodologi ditautkan di references/.

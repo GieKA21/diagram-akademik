@@ -1,0 +1,32 @@
+{
+  "type": "uml-use-case",
+  "title": "Layanan pengajuan berkas",
+  "nodes": [
+    {
+      "id": "a",
+      "kind": "aktor",
+      "label": "Mahasiswa"
+    },
+    {
+      "id": "u",
+      "kind": "use-case",
+      "label": "Ajukan berkas"
+    },
+    {
+      "id": "v",
+      "kind": "use-case",
+      "label": "Validasi berkas"
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "u"
+    },
+    {
+      "from": "u",
+      "to": "v",
+      "kind": "include"
+    }
+  ]
+}

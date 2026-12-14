@@ -1,0 +1,65 @@
+{
+  "type": "alur-penelitian",
+  "title": "Alur penelitian kualitas data",
+  "caption": {
+    "number": "3.1",
+    "source": "Diolah peneliti (contoh fiktif)"
+  },
+  "nodes": [
+    {
+      "id": "s",
+      "kind": "terminator",
+      "label": "Mulai"
+    },
+    {
+      "id": "i",
+      "kind": "preparation",
+      "label": "Siapkan instrumen",
+      "evidence": "Bab III – Instrumen"
+    },
+    {
+      "id": "a",
+      "kind": "data",
+      "label": "Data kuesioner",
+      "evidence": "Bab III – Pengumpulan data"
+    },
+    {
+      "id": "p",
+      "kind": "predefined-process",
+      "label": "Analisis statistik",
+      "evidence": "Bab III – Analisis data"
+    },
+    {
+      "id": "r",
+      "kind": "document",
+      "label": "Laporan hasil"
+    },
+    {
+      "id": "e",
+      "kind": "terminator",
+      "label": "Selesai"
+    }
+  ],
+  "edges": [
+    {
+      "from": "s",
+      "to": "i"
+    },
+    {
+      "from": "i",
+      "to": "a"
+    },
+    {
+      "from": "a",
+      "to": "p"
+    },
+    {
+      "from": "p",
+      "to": "r"
+    },
+    {
+      "from": "r",
+      "to": "e"
+    }
+  ]
+}

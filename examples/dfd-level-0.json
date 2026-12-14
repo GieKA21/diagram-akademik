@@ -1,0 +1,30 @@
+{
+  "type": "dfd",
+  "title": "DFD konteks pengajuan",
+  "notation": "yourdon",
+  "level": 0,
+  "nodes": [
+    {
+      "id": "a",
+      "kind": "entitas-eksternal",
+      "label": "Pemohon"
+    },
+    {
+      "id": "p",
+      "kind": "proses",
+      "label": "0 Pengajuan"
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "p",
+      "label": "Formulir"
+    },
+    {
+      "from": "p",
+      "to": "a",
+      "label": "Status"
+    }
+  ]
+}
