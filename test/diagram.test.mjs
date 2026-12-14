@@ -192,17 +192,31 @@ test('ekstraksi DOCX mempertahankan daftar otomatis bertingkat',async()=>{
   try {
     const p='http://schemas.openxmlformats.org';
     const word=p+'/wordprocessingml/2006/main';
-    const para=(label,level)=>`<w:p><w:pPr><w:numPr><w:ilvl w:val="${level}"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>${label}</w:t></w:r></w:p>`;
-    const bytes=zipSync({
+    const para=(label,level,numId=1)=>`<w:p><w:pPr><w:numPr><w:ilvl w:val="${level}"/><w:numId w:val="${numId}"/></w:numPr></w:pPr><w:r><w:t>${label}</w:t></w:r></w:p>`;
+    const parts={
       '[Content_Types].xml':strToU8(`<Types xmlns="${p}/package/2006/content-types"><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`),
       '_rels/.rels':strToU8(`<Relationships xmlns="${p}/package/2006/relationships"><Relationship Id="rId1" Type="${p}/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`),
       'word/_rels/document.xml.rels':strToU8(`<Relationships xmlns="${p}/package/2006/relationships"><Relationship Id="rId1" Type="${p}/officeDocument/2006/relationships/numbering" Target="numbering.xml"/></Relationships>`),
       'word/numbering.xml':strToU8(`<w:numbering xmlns:w="${word}"><w:abstractNum w:abstractNumId="0"><w:lvl w:ilvl="0"><w:numFmt w:val="decimal"/></w:lvl><w:lvl w:ilvl="1"><w:numFmt w:val="bullet"/></w:lvl></w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>`),
       'word/document.xml':strToU8(`<w:document xmlns:w="${word}"><w:body>${para('Siapkan',0)}${para('Cek berkas',1)}${para('Terbitkan',0)}</w:body></w:document>`),
-    });
+    };
     const path=new URL('prosedur.docx',sandbox);
-    await writeFile(path,bytes);
+    await writeFile(path,zipSync(parts));
     assert.equal(await extractDocument(fileURLToPath(path)),'1. Siapkan\n    - Cek berkas\n2. Terbitkan\n');
+    parts['word/numbering.xml']=strToU8(`<w:numbering xmlns:w="${word}">
+      <w:abstractNum w:abstractNumId="0"><w:lvl w:ilvl="0"><w:start w:val="3"/><w:numFmt w:val="decimal"/></w:lvl><w:lvl w:ilvl="1"><w:start w:val="2"/><w:numFmt w:val="decimal"/></w:lvl></w:abstractNum>
+      <w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num>
+      <w:num w:numId="2"><w:abstractNumId w:val="0"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/></w:lvlOverride></w:num>
+      <w:num w:numId="3"><w:abstractNumId w:val="0"/></w:num>
+    </w:numbering>`);
+    parts['word/document.xml']=strToU8(`<w:document xmlns:w="${word}"><w:body>
+      ${para('Siapkan',0)}${para('Buka arsip',1)}${para('Cek berkas',1)}
+      <w:p><w:r><w:t>Catatan proses.</w:t></w:r></w:p>
+      ${para('Terbitkan',0)}${para('Periksa hasil',1)}${para('Ulangi',0,2)}${para('Mulai lagi',0,3)}${para('Lanjutkan',0)}
+    </w:body></w:document>`);
+    await writeFile(path,zipSync(parts));
+    assert.equal(await extractDocument(fileURLToPath(path)),
+      '3. Siapkan\n    2. Buka arsip\n    3. Cek berkas\n\nCatatan proses.\n\n4. Terbitkan\n    2. Periksa hasil\n\n1. Ulangi\n\n3. Mulai lagi\n\n5. Lanjutkan\n');
   } finally { await rm(sandbox,{recursive:true,force:true}); }
 });
 
