@@ -164,6 +164,26 @@ function fixturePdf(content) {
   return pdf+`xref\n0 6\n0000000000 65535 f \n${offsets.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${Buffer.byteLength(pdf)}\n%%EOF\n`;
 }
 
+test('ekstraksi DOCX mempertahankan daftar otomatis bertingkat',async()=>{
+  const sandbox=new URL('dist/test-'+randomUUID()+'/',root);
+  await mkdir(sandbox,{recursive:true});
+  try {
+    const p='http://schemas.openxmlformats.org';
+    const word=p+'/wordprocessingml/2006/main';
+    const para=(label,level)=>`<w:p><w:pPr><w:numPr><w:ilvl w:val="${level}"/><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>${label}</w:t></w:r></w:p>`;
+    const bytes=zipSync({
+      '[Content_Types].xml':strToU8(`<Types xmlns="${p}/package/2006/content-types"><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`),
+      '_rels/.rels':strToU8(`<Relationships xmlns="${p}/package/2006/relationships"><Relationship Id="rId1" Type="${p}/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`),
+      'word/_rels/document.xml.rels':strToU8(`<Relationships xmlns="${p}/package/2006/relationships"><Relationship Id="rId1" Type="${p}/officeDocument/2006/relationships/numbering" Target="numbering.xml"/></Relationships>`),
+      'word/numbering.xml':strToU8(`<w:numbering xmlns:w="${word}"><w:abstractNum w:abstractNumId="0"><w:lvl w:ilvl="0"><w:numFmt w:val="decimal"/></w:lvl><w:lvl w:ilvl="1"><w:numFmt w:val="bullet"/></w:lvl></w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>`),
+      'word/document.xml':strToU8(`<w:document xmlns:w="${word}"><w:body>${para('Siapkan',0)}${para('Cek berkas',1)}${para('Terbitkan',0)}</w:body></w:document>`),
+    });
+    const path=new URL('prosedur.docx',sandbox);
+    await writeFile(path,bytes);
+    assert.equal(await extractDocument(fileURLToPath(path)),'1. Siapkan\n    - Cek berkas\n2. Terbitkan\n');
+  } finally { await rm(sandbox,{recursive:true,force:true}); }
+});
+
 test('mengekstrak DOCX, PDF, Markdown dan TXT secara lokal serta mempertahankan tajuk',async()=>{
   const sandbox=new URL('dist/test-'+randomUUID()+'/',root);
   await mkdir(sandbox,{recursive:true});
