@@ -1,0 +1,51 @@
+{
+  "type": "sem",
+  "title": "Model jalur kepuasan",
+  "nodes": [
+    {
+      "id": "s",
+      "kind": "laten",
+      "label": "Kepuasan"
+    },
+    {
+      "id": "i",
+      "kind": "indikator",
+      "label": "Skor layanan"
+    },
+    {
+      "id": "j",
+      "kind": "indikator",
+      "label": "Skor akses"
+    },
+    {
+      "id": "y",
+      "kind": "laten",
+      "label": "Loyalitas"
+    },
+    {
+      "id": "k",
+      "kind": "indikator",
+      "label": "Niat kembali"
+    }
+  ],
+  "direction": "TB",
+  "edges": [
+    {
+      "from": "s",
+      "to": "i"
+    },
+    {
+      "from": "s",
+      "to": "j"
+    },
+    {
+      "from": "s",
+      "to": "y",
+      "label": "H1"
+    },
+    {
+      "from": "y",
+      "to": "k"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "type": "flowchart",
+  "title": "Verifikasi dua peran",
+  "lanes": [
+    {
+      "id": "petugas",
+      "label": "Petugas"
+    },
+    {
+      "id": "validator",
+      "label": "Validator"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "s",
+      "kind": "terminator",
+      "label": "Mulai",
+      "lane": "petugas"
+    },
+    {
+      "id": "a",
+      "kind": "manual-input",
+      "label": "Isi formulir",
+      "lane": "petugas"
+    },
+    {
+      "id": "b",
+      "kind": "manual-operation",
+      "label": "Tinjau berkas",
+      "lane": "validator"
+    },
+    {
+      "id": "e",
+      "kind": "terminator",
+      "label": "Selesai",
+      "lane": "validator"
+    }
+  ],
+  "edges": [
+    {
+      "from": "s",
+      "to": "a"
+    },
+    {
+      "from": "a",
+      "to": "b"
+    },
+    {
+      "from": "b",
+      "to": "e"
+    }
+  ]
+}

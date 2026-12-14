@@ -1,0 +1,46 @@
+{
+  "type": "prototyping",
+  "title": "Iterasi prototipe",
+  "nodes": [
+    {
+      "id": "a",
+      "kind": "tahap",
+      "label": "Kebutuhan awal"
+    },
+    {
+      "id": "b",
+      "kind": "tahap",
+      "label": "Bangun prototipe"
+    },
+    {
+      "id": "d",
+      "kind": "decision",
+      "label": "Sesuai?"
+    },
+    {
+      "id": "e",
+      "kind": "luaran",
+      "label": "Prototipe final"
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "b"
+    },
+    {
+      "from": "b",
+      "to": "d"
+    },
+    {
+      "from": "d",
+      "to": "b",
+      "label": "Revisi"
+    },
+    {
+      "from": "d",
+      "to": "e",
+      "label": "Ya"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "type": "erd",
+  "title": "Model konseptual pengajuan",
+  "notation": "chen",
+  "direction": "TB",
+  "nodes": [
+    {
+      "id": "a",
+      "kind": "atribut",
+      "label": "ID mahasiswa"
+    },
+    {
+      "id": "m",
+      "kind": "entitas",
+      "label": "Mahasiswa"
+    },
+    {
+      "id": "r",
+      "kind": "relasi",
+      "label": "Mengajukan"
+    },
+    {
+      "id": "p",
+      "kind": "entitas",
+      "label": "Pengajuan"
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "m"
+    },
+    {
+      "from": "m",
+      "to": "r",
+      "fromCardinality": "1"
+    },
+    {
+      "from": "r",
+      "to": "p",
+      "toCardinality": "N"
+    }
+  ]
+}

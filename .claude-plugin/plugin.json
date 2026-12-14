@@ -1,0 +1,7 @@
+{
+  "name": "diagram-akademik",
+  "version": "0.1.0",
+  "description": "Turunkan diagram skripsi, tesis, dan artikel dari isi naskah.",
+  "repository": "https://github.com/GieKA21/diagram-akademik",
+  "license": "MIT"
+}

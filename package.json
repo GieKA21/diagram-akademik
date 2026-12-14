@@ -1,0 +1,20 @@
+{
+  "name": "diagram-akademik",
+  "version": "0.1.0",
+  "description": "Diagram berbasis naskah untuk skripsi, tesis, dan jurnal",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "bin": { "diagram-akademik": "./bin/diagram-akademik.mjs" },
+  "files": ["bin", "lib", "schema", "references", "examples/*.json", "examples/*.md", "SKILL.md", "NOTICE"],
+  "scripts": { "test": "node --test", "skill:zip": "node scripts/skill-zip.mjs", "examples": "node scripts/render-examples.mjs" },
+  "repository": "github:GieKA21/diagram-akademik",
+  "dependencies": {
+    "@dagrejs/dagre": "^1.1.5",
+    "ajv": "^8.17.1",
+    "fflate": "^0.8.2",
+    "mammoth": "^1.11.0",
+    "pdfjs-dist": "4.8.69"
+  },
+  "optionalDependencies": { "playwright-core": "~1.57.0" }
+}
