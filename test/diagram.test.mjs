@@ -117,6 +117,14 @@ test('DFD konteks memisahkan tiga aliran berlabel pada kedua arah cetak',async()
   }
 });
 
+test('ID simpul yang juga merupakan properti Object dapat dirender',()=>{
+  const spec={type:'flowchart',title:'ID simpul',
+    nodes:[{id:'constructor',kind:'process',label:'A'},{id:'toString',kind:'process',label:'B'}],
+    edges:[{from:'constructor',to:'toString'}]};
+  assert.deepEqual(validate(spec),[]);
+  assert.match(renderSvg(spec),/data-edge="constructor:toString"/);
+});
+
 function fixturePdf(content) {
   const body=`BT /F1 16 Tf 40 300 Td (${content}) Tj ET`;
   const objects=[
